@@ -22,7 +22,10 @@ public class EjecutaValidaArgumentos {
 
         ProcessBuilder constructorEscritor = new ProcessBuilder("java", "ejercicio1.ValidaArgumentos");
 
-        // Codigo comprobar si esta vacio
+        // Codigo comprobar si texto esta vacio
+        if (!texto.isBlank()) {
+            constructorEscritor.command().add(texto);
+        }
 
         constructorEscritor.directory(new File("out/production/ComunicacionProcesosConParametros"));
         Process processEscritor = constructorEscritor.start();
