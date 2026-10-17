@@ -20,6 +20,10 @@ public class LectorTxt {
         System.out.print("Escribe texto: ");
         String texto = Entrada.cadena();
 
+        if (texto.isBlank()) {
+            System.out.println("Tienes que escribir algo, sino escribe 'fin' para finalizar");
+        }
+
         ProcessBuilder constructorEscritor = new ProcessBuilder("java", "ejercicio2.TransformadorTxt");
         constructorEscritor.directory(new File("out/production/ComunicacionProcesosConParametros"));
         Process processEscritor = constructorEscritor.start();
@@ -37,14 +41,7 @@ public class LectorTxt {
             texto = Entrada.cadena();
         }
         escribirTransformador.close();
-        // Leemos los posibles errores del hijo que salen por su salida de error
-        BufferedReader erroresEscritor = new BufferedReader(new InputStreamReader(processEscritor.getErrorStream()));
-        String lineaError;
-        while ((lineaError = erroresEscritor.readLine()) != null) {
-            System.err.println("Error del escritor: " + lineaError);
-        }
         leerTransformador.close();
-        erroresEscritor.close();
         // Se espera a que el hijo termine y comprueba su código de salida que sea 0 que significa que terminó correctamente
         int codigoSalida = processEscritor.waitFor();
         if (codigoSalida != 0) {
