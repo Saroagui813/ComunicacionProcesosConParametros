@@ -3,7 +3,6 @@ package ejercicio4;
 import org.iesalandalus.programacion.utilidades.Entrada;
 
 import java.io.*;
-import java.util.Objects;
 
 public class GeneraAleatorios {
     public static void main(String[] args) {
@@ -29,20 +28,20 @@ public class GeneraAleatorios {
         proceso.directory(new File("out/production/ComunicacionProcesosConParametros"));
         Process procesoEscritor = proceso.start();
 
-        BufferedWriter br = new BufferedWriter(new OutputStreamWriter(procesoEscritor.getOutputStream()));
-        BufferedReader bw  = new BufferedReader(new InputStreamReader(procesoEscritor.getInputStream()));
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(procesoEscritor.getOutputStream()));
+        BufferedReader br = new BufferedReader(new InputStreamReader(procesoEscritor.getInputStream()));
 
         while (!texto.equalsIgnoreCase("fin")) {
-            br.write(texto);
-            br.newLine();
-            br.flush();
-            System.out.println(bw.readLine());
+            bw.write(texto);
+            bw.newLine();
+            bw.flush();
+            System.out.println(br.readLine());
             System.out.print("Escribe texto: ");
             texto = Entrada.cadena();
         }
 
         br.close();
-        bw.close();
+        br.close();
 
         int codigoSalida = procesoEscritor.waitFor();
         if (codigoSalida != 0) {
