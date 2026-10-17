@@ -40,7 +40,7 @@ public class GeneraAleatorios {
             texto = Entrada.cadena();
         }
 
-        br.close();
+        bw.close();
         br.close();
 
         int codigoSalida = procesoEscritor.waitFor();
